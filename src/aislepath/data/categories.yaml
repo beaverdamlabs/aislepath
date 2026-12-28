@@ -1,0 +1,83 @@
+# Product categories, the same for every store: what kind of thing an item is.
+# A store's own categories.yaml says where each category sits in that store.
+#
+# terms are matched as whole words, plurals folded ("apples" finds "apple"), longest term
+# first, so "peanut butter" beats "butter" and "ice cream" beats "cream".
+
+categories:
+  produce_fruit: {label: Fruit, terms: [fruit, apple, banana, orange, grape, strawberry, blueberry, raspberry, blackberry, lemon, lime, pear, peach, plum, mango, pineapple, watermelon, cantaloupe, melon, kiwi, cherry, avocado, clementine, grapefruit, berries]}
+  produce_veg: {label: Vegetables, terms: [vegetable, veggie, lettuce, salad, spinach, kale, tomato, potato, sweet potato, onion, garlic, carrot, celery, cucumber, pepper, bell pepper, jalapeno, broccoli, cauliflower, zucchini, squash, mushroom, corn on the cob, cilantro, parsley, herb, ginger, green bean, asparagus, cabbage, radish, beet, scallion, green onion]}
+  bakery: {label: Bakery, terms: [cake, cupcake, donut, doughnut, muffin, croissant, baguette, french bread, cookie cake, pie, birthday cake, rolls, dinner rolls]}
+  bread: {label: Bread & tortillas, terms: [bread, sandwich bread, wheat bread, white bread, bun, hamburger bun, hot dog bun, bagel, tortilla, pita, english muffin, wrap]}
+  deli: {label: Deli, terms: [rotisserie chicken, deli meat, sliced turkey, sliced ham, salami, hummus, potato salad, deli cheese, lunch meat, sub]}
+  meat: {label: Meat & seafood, terms: [meat, beef, ground beef, steak, chicken, chicken breast, chicken thigh, wings, pork, pork chop, ribs, sausage, bacon, ham, turkey, ground turkey, fish, salmon, tilapia, shrimp, seafood, hot dog]}
+  dairy: {label: Dairy, terms: [milk, almond milk, oat milk, cream, half and half, heavy cream, sour cream, butter, margarine, yogurt, greek yogurt, egg, creamer, coffee creamer, whipped cream, cottage cheese, cream cheese]}
+  cheese: {label: Cheese, terms: [cheese, cheddar, mozzarella, parmesan, swiss, provolone, string cheese, shredded cheese, feta, brie, colby, pepper jack, american cheese]}
+  frozen: {label: Frozen, terms: [frozen, ice cream, frozen pizza, pizza, frozen vegetable, frozen fruit, waffle, frozen waffle, popsicle, ice, frozen dinner, tv dinner, chicken nugget, fries, french fries, tater tot, frozen burrito]}
+  coffee_tea: {label: Coffee & tea, terms: [coffee, k cup, espresso, tea, green tea, cocoa, hot chocolate]}
+  breakfast: {label: Cereal & breakfast, terms: [cereal, oatmeal, oats, granola, pancake mix, pancake, syrup, maple syrup, pop tart, cheerios, frosted flakes, grits, breakfast bar]}
+  nuts_snackbars: {label: Nuts & snack bars, terms: [nuts, peanut, almond, cashew, pistachio, trail mix, dried fruit, raisin, granola bar, protein bar, snack bar]}
+  spreads: {label: Peanut butter & spreads, terms: [peanut butter, almond butter, jelly, jam, honey, nutella, preserves]}
+  baking: {label: Baking, terms: [flour, sugar, brown sugar, powdered sugar, baking soda, baking powder, yeast, cake mix, brownie mix, frosting, chocolate chips, vanilla, vanilla extract, cornstarch, sprinkles]}
+  spices_oil: {label: Spices & oil, terms: [spice, salt, pepper flakes, black pepper, cinnamon, paprika, cumin, oregano, seasoning, garlic powder, olive oil, vegetable oil, canola oil, cooking spray, oil, vinegar]}
+  pasta: {label: Pasta & sauce, terms: [pasta, spaghetti, penne, macaroni, mac and cheese, noodle, lasagna, pasta sauce, marinara, alfredo, tomato sauce, ramen]}
+  grains: {label: Rice & grains, terms: [rice, brown rice, quinoa, couscous, dry beans, lentil, stuffing, instant potato]}
+  canned: {label: Canned goods, terms: [canned, canned beans, black beans, kidney beans, chickpeas, refried beans, canned corn, canned vegetables, canned fruit, canned tomato, diced tomato, tomato paste, tuna, canned chicken, spam]}
+  soup: {label: Soup, terms: [soup, broth, stock, chili, chicken noodle soup, bouillon]}
+  condiments: {label: Condiments & dressing, terms: [ketchup, mustard, mayo, mayonnaise, relish, bbq sauce, barbecue sauce, hot sauce, soy sauce, salad dressing, ranch, dressing, pickle, olive, salsa]}
+  cookies_crackers: {label: Cookies & crackers, terms: [cookie, oreo, cracker, goldfish, graham cracker, ritz, saltine]}
+  chips: {label: Chips & snacks, terms: [chips, chip, potato chips, tortilla chips, doritos, pretzel, popcorn, cheez it, pringles, snack, dip, queso]}
+  candy: {label: Candy, terms: [candy, chocolate, gum, mints, gummy, m&m, snickers, reese]}
+  juice: {label: Juice, terms: [juice, orange juice, apple juice, lemonade, capri sun]}
+  drinks: {label: Soda & water, terms: [soda, pop, coke, pepsi, sprite, ginger ale, water, bottled water, sparkling water, seltzer, la croix, gatorade, sports drink, energy drink, red bull]}
+  international: {label: International foods, terms: [taco shell, taco seasoning, enchilada sauce, curry, coconut milk, sriracha]}
+  baby_food: {label: Baby food & formula, terms: [baby food, formula, baby formula, puffs]}
+  beer_wine: {label: Beer & wine, terms: [beer, wine, hard seltzer, champagne]}
+  paper: {label: Paper goods, terms: [paper towel, toilet paper, tissue, kleenex, napkin, paper plate, plastic cup, plastic cutlery]}
+  cleaning: {label: Cleaning, terms: [cleaner, bleach, disinfectant, clorox, lysol, windex, sponge, mop, broom, swiffer, all purpose cleaner]}
+  laundry: {label: Laundry, terms: [laundry detergent, detergent, tide, fabric softener, dryer sheet, stain remover]}
+  dish: {label: Dish care, terms: [dish soap, dishwasher detergent, dishwasher pod, cascade, dawn]}
+  storage_bags: {label: Trash bags & food storage, terms: [trash bag, garbage bag, aluminum foil, foil, plastic wrap, ziploc, sandwich bag, freezer bag, food storage, parchment paper]}
+  kitchen: {label: Kitchenware, terms: [pan, pot, skillet, knife, cutting board, mixing bowl, measuring cup, spatula, can opener, dish towel]}
+  home_decor: {label: Home decor, terms: [candle, picture frame, vase, decor, pillow, throw blanket]}
+  bed_bath: {label: Bed & bath, terms: [towel, bath towel, sheet, bed sheet, shower curtain, bath mat, comforter]}
+  storage_home: {label: Storage & organization, terms: [storage bin, tote, hanger, organizer, shelf]}
+  hardware: {label: Hardware & light bulbs, terms: [light bulb, lightbulb, bulb, extension cord, tape, duct tape, glue, super glue, hammer, screwdriver, nail, screw, drill]}
+  dog: {label: Dog supplies, terms: [dog food, dog treat, dog toy, puppy, dog]}
+  cat: {label: Cat supplies, terms: [cat food, cat litter, litter, cat treat, cat]}
+  first_aid: {label: First aid, terms: [band aid, bandage, first aid, gauze, hydrogen peroxide, rubbing alcohol, neosporin]}
+  oral_care: {label: Oral care, terms: [toothpaste, toothbrush, floss, mouthwash, listerine]}
+  deodorant: {label: Deodorant & body wash, terms: [deodorant, antiperspirant, body wash, bar soap, soap, hand soap]}
+  shaving: {label: Shaving, terms: [razor, shaving cream, razor blade]}
+  hair_care: {label: Hair care, terms: [shampoo, conditioner, hair gel, hairspray, hair dryer, hair tie, brush]}
+  skin_care: {label: Skin care, terms: [lotion, moisturizer, sunscreen, face wash, lip balm, chapstick, vaseline]}
+  makeup: {label: Makeup, terms: [makeup, mascara, lipstick, foundation, nail polish, eyeliner]}
+  feminine: {label: Feminine care, terms: [tampon, pad, feminine]}
+  vitamins: {label: Vitamins, terms: [vitamin, multivitamin, supplement, fish oil, melatonin, protein powder]}
+  pain_relief: {label: Pain relief, terms: [pain relief, ibuprofen, advil, tylenol, acetaminophen, aspirin, aleve]}
+  cold_flu: {label: Cold, flu & allergy, terms: [cold medicine, flu, cough drop, cough syrup, nyquil, dayquil, allergy, claritin, zyrtec, benadryl, nasal spray, thermometer]}
+  baby_care: {label: Diapers & baby care, terms: [diaper, baby wipe, wipes, pampers, huggies, baby shampoo, pacifier, baby bottle]}
+  tv_video: {label: TVs, terms: [tv, television, roku, fire stick, streaming stick]}
+  video_games: {label: Video games, terms: [video game, xbox, playstation, nintendo, switch game, controller]}
+  batteries: {label: Batteries, terms: [battery, batteries, aa battery, aaa battery]}
+  audio: {label: Headphones & speakers, terms: [headphone, earbud, speaker, airpods]}
+  phone_acc: {label: Phone accessories, terms: [phone charger, charger, phone case, usb cable, charging cable, screen protector, cable]}
+  office: {label: Office & school supplies, terms: [pen, pencil, notebook, paper ream, printer paper, binder, folder, marker, highlighter, envelope, stapler, scissors]}
+  ink: {label: Printer ink, terms: [ink, printer ink, toner, ink cartridge]}
+  crafts: {label: Crafts, terms: [yarn, craft, paint brush, glitter, construction paper, poster board]}
+  party: {label: Party & cards, terms: [greeting card, card, birthday card, balloon, gift bag, wrapping paper, party supplies, gift card]}
+  toys: {label: Toys, terms: [toy, lego, doll, barbie, puzzle, board game, action figure, play doh, nerf, stuffed animal]}
+  sports: {label: Sports & outdoors, terms: [ball, basketball, football, soccer ball, tennis ball, tennis, baseball, golf ball, camping, tent, cooler, water bottle, yoga mat, dumbbell, fishing, bike]}
+  apparel_womens: {label: Women's clothing, terms: [womens, women's, dress, skirt, blouse, leggings, purse, handbag]}
+  apparel_mens: {label: Men's clothing, terms: [mens, men's, shirt, t shirt, pants, jeans, sweater, jacket, hoodie, shorts, belt, hat, socks]}
+  apparel_kids: {label: Kids' clothing, terms: [kids clothes, boys, girls, kids shirt, school uniform]}
+  baby_clothes: {label: Baby clothes & gear, terms: [onesie, baby clothes, car seat, stroller, crib, baby monitor]}
+  shoes: {label: Shoes, terms: [shoes, shoe, sneakers, sneaker, boots, sandals, slippers, flip flops]}
+  intimates: {label: Underwear & sleepwear, terms: [underwear, bra, pajamas, sleepwear, boxers]}
+  jewelry: {label: Jewelry & watches, terms: [jewelry, watch, earrings, necklace, sunglasses]}
+  paint: {label: Paint, terms: [paint, spray paint, primer, paint roller, painters tape]}
+  seasonal: {label: Seasonal, terms: [halloween, christmas, costume, christmas lights, ornament, easter, pool float]}
+  furniture: {label: Furniture, terms: [furniture, chair, table, desk, bookshelf, futon, lamp]}
+  garden: {label: Garden, terms: [plant, potting soil, soil, mulch, fertilizer, seeds, garden hose, flower, pot plant]}
+  pharmacy: {label: Pharmacy, terms: [prescription, rx, pharmacy]}
+  automotive: {label: Automotive, terms: [motor oil, windshield washer, wiper blade, car battery, car air freshener, antifreeze]}

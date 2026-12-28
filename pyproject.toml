@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aislepath"
+version = "0.2.3"
+description = "Shortest walking route through a store for a shopping list"
+license = "MIT"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pyyaml>=6",
+]
+
+[project.optional-dependencies]
+web = ["fastapi>=0.115", "uvicorn>=0.32"]
+dev = ["pytest>=8", "httpx2", "fastapi>=0.115", "uvicorn>=0.32"]
+
+[project.scripts]
+router = "aislepath.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+aislepath = ["data/*.yaml", "data/stores/*/*.yaml", "web/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

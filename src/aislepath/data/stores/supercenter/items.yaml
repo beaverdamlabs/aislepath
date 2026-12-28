@@ -1,0 +1,13 @@
+# Item-level overrides for this store: exact names that belong somewhere other than their
+# category, or need a precise section. Most items need no entry; categories.yaml places
+# them. SAMPLE entries, not checked in the store.
+#
+# Each item: name, optional aliases, and a location: department (a point id), aisle,
+# section, side.
+
+store: supercenter
+items:
+  - {name: rotisserie chicken, department: deli}
+  - {name: cream cheese, department: dairy}
+  - {name: tortilla chips, aisle: SNACKS1, section: 2, side: L}
+  - {name: peanut butter, aisle: GROCERY4, section: 3, side: L}

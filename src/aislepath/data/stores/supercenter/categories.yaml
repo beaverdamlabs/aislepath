@@ -1,0 +1,92 @@
+# Where each product category sits in this store, by the areas on the app's map
+# (layout.yaml). Which aisle within an area is a guess; correct a row when you find
+# something somewhere else, or move the item on the phone page.
+#
+# Each category: a department (a point id in layout.yaml), or an aisle: an area with an
+# aisle number ("GROCERY3"), or just the area ("LAUNDRY": its middle aisle). A section is
+# optional.
+
+store: supercenter
+locations:
+  produce_fruit: {department: produce}
+  produce_veg: {department: produce}
+  bakery: {department: bakery}
+  bread: {department: bakery}
+  deli: {department: deli}
+  meat: {department: meat}
+  dairy: {department: dairy}
+  cheese: {department: dairy}
+  frozen: {aisle: FROZEN2}
+  beer_wine: {aisle: ALCOHOL1}
+
+  chips: {aisle: SNACKS1}
+  nuts_snackbars: {aisle: SNACKS2}
+  cookies_crackers: {aisle: SNACKS3}
+  candy: {aisle: SNACKS3, section: 5}
+  juice: {aisle: SNACKS4, section: 2}
+  drinks: {aisle: SNACKS4, section: 4}
+
+  international: {aisle: GROCERY1}
+  baking: {aisle: GROCERY2, section: 2}
+  spices_oil: {aisle: GROCERY2, section: 5}
+  coffee_tea: {aisle: GROCERY3, section: 2}
+  breakfast: {aisle: GROCERY3, section: 5}
+  spreads: {aisle: GROCERY4, section: 2}
+  condiments: {aisle: GROCERY4, section: 5}
+  pasta: {aisle: GROCERY5, section: 2}
+  grains: {aisle: GROCERY5, section: 5}
+  canned: {aisle: GROCERY6}
+  soup: {aisle: GROCERY7}
+  baby_food: {department: baby}
+
+  paper: {aisle: PAPER1}
+  storage_bags: {aisle: PAPER2}
+  cleaning: {aisle: CLEANING2}
+  dish: {aisle: CLEANING3}
+  laundry: {aisle: LAUNDRY}
+  kitchen: {aisle: KITCHEN}
+  home_decor: {aisle: HOME2}
+  storage_home: {aisle: HOME4}
+  bed_bath: {aisle: BATH}
+  furniture: {aisle: FURNITURE}
+  hardware: {aisle: HARDWARE}
+  paint: {aisle: PAINT}
+  automotive: {aisle: AUTO}
+  dog: {aisle: PETS2}
+  cat: {aisle: PETS4}
+
+  first_aid: {aisle: HEALTH1}
+  pain_relief: {aisle: HEALTH2}
+  cold_flu: {aisle: HEALTH3}
+  vitamins: {aisle: HEALTH4}
+  oral_care: {aisle: PERSONAL1}
+  deodorant: {aisle: PERSONAL3}
+  shaving: {aisle: PERSONAL4}
+  feminine: {aisle: PERSONAL5}
+  hair_care: {aisle: BEAUTY2}
+  skin_care: {aisle: BEAUTY4}
+  makeup: {aisle: BEAUTY6}
+  pharmacy: {department: pharmacy}
+
+  tv_video: {aisle: ELECTRONICS2}
+  audio: {aisle: ELECTRONICS4}
+  video_games: {aisle: ELECTRONICS6}
+  phone_acc: {aisle: ELECTRONICS8}
+  batteries: {aisle: ELECTRONICS9}
+  office: {aisle: OFFICE}
+  ink: {aisle: OFFICE3}
+  crafts: {aisle: CRAFTS}
+  party: {aisle: PARTY}
+  seasonal: {aisle: SEASONAL}
+  toys: {aisle: TOYS}
+  sports: {aisle: SPORTS}
+
+  apparel_womens: {department: womens}
+  apparel_mens: {department: mens}
+  apparel_kids: {department: boys}
+  baby_clothes: {department: baby}
+  baby_care: {department: baby}
+  shoes: {department: shoes}
+  intimates: {department: intimates}
+  jewelry: {department: jewelry}
+  garden: {department: garden}

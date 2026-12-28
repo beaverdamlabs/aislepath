@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f6f5c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Aislepath">
+<!-- With credentials, so the manifest loads when a login proxy (like Cloudflare Access) guards the site. -->
+<link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>Aislepath</title>
+<style>
+  :root { --blue:#1f6f5c; --yellow:#f2a93b; --bg:#f4f6f8; --ink:#1d2329; --muted:#6b7680; --line:#dde2e6; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+  header { background:var(--blue); color:#fff; padding:14px 16px; padding-top:max(14px, env(safe-area-inset-top)); position:sticky; top:0; z-index:2; display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
+  header h1 { margin:0; font-size:19px; }
+  header .count { font-size:14px; opacity:.9; text-align:right; }
+  main { padding:12px; max-width:640px; margin:0 auto; padding-bottom:40px; }
+  .card { background:#fff; border-radius:12px; padding:12px; margin-bottom:12px; box-shadow:0 1px 2px rgba(0,0,0,.06); }
+  .row { display:flex; gap:8px; }
+  input, textarea, button, select { font:inherit; }
+  input[type=text], textarea, select { width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:9px; background:#fff; font-size:16px; }
+  #aisle { width:6.5em; flex:none; }
+  textarea { min-height:96px; resize:vertical; margin-top:8px; }
+  button { border:0; border-radius:9px; padding:11px 14px; background:var(--blue); color:#fff; font-weight:600; }
+  button.secondary { background:#e8eef4; color:var(--ink); }
+  button.danger { background:#fbe9e9; color:#b3261e; }
+  details summary { color:var(--blue); margin-top:10px; font-size:15px; cursor:pointer; }
+  .hint { color:var(--muted); font-size:13px; margin:6px 0 0; }
+  .ends { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+  .ends label { font-size:12px; color:var(--muted); display:flex; flex-direction:column; gap:3px; }
+  .ends select { padding:8px 10px; font-size:15px; }
+  ol { list-style:none; padding:0; margin:0; }
+  li.stophead { display:flex; align-items:center; gap:10px; padding:12px 4px 4px; }
+  li.stophead .num { flex:none; width:28px; height:28px; border-radius:50%; background:var(--yellow); font-weight:700; display:grid; place-items:center; font-size:14px; border:1px solid #1d2329; }
+  li.stophead .where { font-weight:700; }
+  li.stophead .meta { color:var(--muted); font-size:13px; }
+  li.stophead.done { opacity:.45; }
+  li.item { display:flex; align-items:center; gap:10px; padding:8px 4px 8px 42px; border-bottom:1px solid var(--line); }
+  li.item input { width:24px; height:24px; flex:none; accent-color:var(--blue); }
+  li.item label { flex:1; display:flex; flex-direction:column; }
+  li.item .name { font-size:17px; }
+  li.item .meta { color:var(--muted); font-size:13px; }
+  li.item.done .name { text-decoration:line-through; color:var(--muted); }
+  .del, .pin { background:none; color:var(--muted); padding:6px 8px; font-size:20px; line-height:1; }
+  .pin { font-size:16px; }
+  .moveto { margin:2px 4px 8px 42px; }
+  .moveto select { padding:8px 10px; font-size:15px; }
+  .section { font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:14px 4px 2px; }
+  .checkout { text-align:center; font-weight:700; color:#1e7b34; padding:14px 0 4px; }
+  .actions { display:flex; gap:8px; justify-content:flex-end; margin-top:4px; }
+  .empty { color:var(--muted); text-align:center; padding:20px 0; }
+  #map svg { width:100%; height:auto; display:block; margin-top:8px; }
+  .note { color:var(--muted); font-size:12px; text-align:center; margin-top:8px; }
+</style>
+</head>
+<body>
+<header><h1>Aislepath</h1><span class="count" id="count"></span></header>
+<main>
+  <div class="card">
+    <form id="addForm" class="row" autocomplete="off">
+      <input type="text" id="name" placeholder="Item, e.g. cheddar" enterkeyhint="next" required>
+      <input type="text" id="aisle" placeholder="Aisle" enterkeyhint="done" autocapitalize="characters">
+      <button type="submit">Add</button>
+    </form>
+    <p class="hint">The aisle is optional: the item is placed by what kind of product it is. Wrong spot? Tap 📍 to move it; it'll remember.</p>
+    <details>
+      <summary>Paste a list</summary>
+      <textarea id="bulk" placeholder="milk&#10;bananas&#10;batteries, E5&#10;paper towels"></textarea>
+      <p class="hint">One item per line. Add an aisle after a comma (or end the line with a code like A12) to override the guess.</p>
+      <div class="actions"><button type="button" id="bulkAdd">Add all</button></div>
+    </details>
+    <div class="ends">
+      <label>Start<select id="start"></select></label>
+      <label>End<select id="end"></select></label>
+    </div>
+  </div>
+
+  <div class="card">
+    <ol id="list"></ol>
+    <details id="mapBox">
+      <summary>Map</summary>
+      <div id="map"></div>
+    </details>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="secondary" id="clearDone">Remove checked</button>
+    <button type="button" class="danger" id="clearAll">Clear all</button>
+  </div>
+  <p class="note" id="note"></p>
+</main>
+
+<script>
+// The keys keep the project's old name so lists saved before the rename still load.
+const LIST_SLOT = "walmartgps.v1", SETTINGS_SLOT = "walmartgps.settings", PLACES_SLOT = "walmartgps.places";
+let state = load(LIST_SLOT, { items: [] });
+let settings = load(SETTINGS_SLOT, {});
+// Where you've told it items really are, by item name: reused whenever you add them again.
+let places = load(PLACES_SLOT, {});
+let moving = null; // id of the item whose area picker is open
+let route = null;
+let storeInfo = null;
+
+function load(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch { return fallback; }
+}
+function save() {
+  localStorage.setItem(LIST_SLOT, JSON.stringify(state));
+  localStorage.setItem(SETTINGS_SLOT, JSON.stringify(settings));
+  localStorage.setItem(PLACES_SLOT, JSON.stringify(places));
+}
+function norm(name) { return name.trim().toLowerCase().replace(/\s+/g, " "); }
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+function addItem(name, aisle) {
+  name = (name || "").trim();
+  if (name) state.items.push({ id: uid(), name, aisle: (aisle || "").trim(), place: places[norm(name)] || "", done: false });
+}
+
+function parseLine(line) {
+  line = line.replace(/^\s*[-*•]\s*/, "").trim();
+  if (!line) return null;
+  const sep = line.match(/^(.*?)\s*(?:\t|,|\s-\s|\|)\s*([^,\t|]*)$/);
+  if (sep) return [sep[1], sep[2]];
+  const tail = line.match(/^(.*?)\s+(?:aisle\s*)?([A-Za-z]{1,2}-?\d+)$/i);
+  if (tail) return [tail[1], tail[2]];
+  return [line, ""];
+}
+
+async function loadStore() {
+  try {
+    const res = await fetch("api/store");
+    storeInfo = await res.json();
+  } catch { return; }
+  const fill = (sel, points, chosen, fallback) => {
+    sel.innerHTML = "";
+    for (const p of points) { const o = el("option", null, p.label); o.value = p.id; sel.appendChild(o); }
+    sel.value = points.some(p => p.id === chosen) ? chosen : fallback;
+  };
+  fill(document.getElementById("start"), storeInfo.starts, settings.start, storeInfo.default_start);
+  fill(document.getElementById("end"), storeInfo.ends, settings.end, storeInfo.default_end);
+  document.getElementById("note").textContent = storeInfo.name + (storeInfo.approximate ? " · approximate layout, aisles are best guesses" : "") +
+    " · an independent tool, not affiliated with Walmart";
+}
+
+async function refresh() {
+  save();
+  try {
+    const res = await fetch("api/route", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        items: state.items.map(({ id, name, aisle, place }) => ({ id, name, aisle: aisle || null, place: place || null })),
+        start: settings.start || null, end: settings.end || null,
+      }),
+    });
+    if (!res.ok) throw new Error(res.status);
+    route = await res.json();
+  } catch (e) {
+    // Offline or server error: keep the list usable in entry order.
+    route = { offline: true, stops: [], unplaced: state.items.map(i => ({ id: i.id, name: i.name, aisle: i.aisle })) };
+  }
+  render();
+}
+
+function moveTo(item) {
+  const li = el("li", "moveto");
+  const sel = el("select");
+  sel.setAttribute("aria-label", "Where " + item.name + " really is");
+  const auto = el("option", null, "Auto: guess from the product"); auto.value = ""; sel.appendChild(auto);
+  for (const a of (storeInfo ? storeInfo.areas : [])) { const o = el("option", null, a.label); o.value = a.id; sel.appendChild(o); }
+  sel.value = item.place || "";
+  sel.onchange = () => {
+    item.place = sel.value;
+    if (sel.value) places[norm(item.name)] = sel.value; else delete places[norm(item.name)];
+    moving = null;
+    refresh();
+  };
+  li.appendChild(sel);
+  return li;
+}
+
+function itemRow(item, meta) {
+  const li = el("li", "item" + (item.done ? " done" : ""));
+  const cb = el("input"); cb.type = "checkbox"; cb.checked = item.done; cb.id = "cb-" + item.id;
+  cb.onchange = () => { item.done = cb.checked; save(); render(); };
+  const label = el("label"); label.htmlFor = cb.id;
+  label.appendChild(el("span", "name", item.name));
+  if (meta) label.appendChild(el("span", "meta", meta));
+  const pin = el("button", "pin", "📍"); pin.type = "button"; pin.setAttribute("aria-label", "Wrong place? Move " + item.name);
+  pin.onclick = () => { moving = moving === item.id ? null : item.id; render(); };
+  const del = el("button", "del", "×"); del.type = "button"; del.setAttribute("aria-label", "Remove " + item.name);
+  del.onclick = () => { state.items = state.items.filter(i => i.id !== item.id); refresh(); };
+  li.append(cb, label, pin, del);
+  if (moving !== item.id) return li;
+  const frag = document.createDocumentFragment();
+  frag.append(li, moveTo(item));
+  return frag;
+}
+
+function render() {
+  const byId = Object.fromEntries(state.items.map(i => [i.id, i]));
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+  const left = state.items.filter(i => !i.done).length;
+  const dist = route && !route.offline && state.items.length ? ` · ${route.distance_ft.toLocaleString()} ft` : "";
+  document.getElementById("count").textContent = state.items.length ? `${left} of ${state.items.length} left${dist}` : "";
+  document.getElementById("map").innerHTML = route && route.svg ? route.svg : "";
+  document.getElementById("mapBox").style.display = route && route.svg && state.items.length ? "" : "none";
+
+  if (!state.items.length) {
+    list.appendChild(el("li", "empty", "Add items above. The route starts at the entrance and ends at checkout."));
+    return;
+  }
+  for (const s of route.stops) {
+    const items = s.items.map(i => byId[i.id]).filter(Boolean);
+    if (!items.length) continue;
+    const head = el("li", "stophead" + (items.every(i => i.done) ? " done" : ""));
+    head.appendChild(el("span", "num", s.number));
+    const txt = el("span");
+    txt.appendChild(el("div", "where", s.where));
+    const bits = [];
+    if (s.category) bits.push(s.category);
+    if (s.enter) bits.push(`enter from the ${s.enter}`);
+    if (bits.length) txt.appendChild(el("div", "meta", bits.join(" · ")));
+    head.appendChild(txt);
+    list.appendChild(head);
+    for (const si of s.items) {
+      const item = byId[si.id];
+      if (!item) continue;
+      const bits = [];
+      if (si.side) bits.push(si.side === "L" ? "on the left" : "on the right");
+      if (si.moved) bits.push("your spot");
+      if (item.aisle) bits.push("app: " + item.aisle);
+      list.appendChild(itemRow(item, bits.join(" · ")));
+    }
+  }
+  const unplaced = route.unplaced.filter(u => byId[u.id]);
+  if (unplaced.length) {
+    list.appendChild(el("li", "section", route.offline ? "Offline: in the order you added them" : "Not on the map: look out for these"));
+    for (const u of unplaced) list.appendChild(itemRow(byId[u.id], u.aisle || ""));
+  }
+  list.appendChild(el("li", "checkout", "🛒 " + (storeInfo ? (storeInfo.ends.find(p => p.id === route.end) || {}).label || "Checkout" : "Checkout")));
+}
+
+document.getElementById("addForm").onsubmit = (e) => {
+  e.preventDefault();
+  const n = document.getElementById("name"), a = document.getElementById("aisle");
+  addItem(n.value, a.value);
+  n.value = ""; a.value = ""; n.focus();
+  refresh();
+};
+document.getElementById("bulkAdd").onclick = () => {
+  const ta = document.getElementById("bulk");
+  for (const line of ta.value.split(/\r?\n/)) { const p = parseLine(line); if (p) addItem(p[0], p[1]); }
+  ta.value = "";
+  refresh();
+};
+for (const id of ["start", "end"]) {
+  document.getElementById(id).onchange = (e) => { settings[id] = e.target.value; refresh(); };
+}
+document.getElementById("clearDone").onclick = () => { state.items = state.items.filter(i => !i.done); refresh(); };
+document.getElementById("clearAll").onclick = () => {
+  if (state.items.length && confirm("Clear the whole list?")) { state.items = []; refresh(); }
+};
+
+loadStore().then(refresh);
+</script>
+</body>
+</html>

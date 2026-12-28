@@ -1,0 +1,107 @@
+# A Walmart Supercenter, traced from the Walmart app's store map (screenshot, 2026-12-27). Coordinates are that
+# screenshot's pixels (1210 x 640, y down); `frame` turns them into feet at an estimated
+# 0.55 ft per pixel, which makes the store about 590 x 330 ft.
+#
+# Still APPROXIMATE: the map names areas, not aisle codes, so aisles are named by area
+# ("Snacks & Bev 3") and their counts come from the drawing. The app's aisle codes (A16
+# and so on) aren't mapped yet; an item typed with one falls back to its category.
+#
+# Areas: grocery on the right (aisles run left-right, from the main aisle to the meat
+# counter), checkout in the middle front, general merchandise to the left, apparel in the
+# middle, garden at the far left. Both entrances are on the front wall.
+
+id: supercenter
+name: "Walmart Supercenter"
+approximate: true
+frame: {width: 1210, height: 640, scale: 0.55}
+defaults:
+  start: entrance_grocery
+  end: self_checkout
+
+walkways:
+  - {id: back_alley, from: [200, 178], to: [925, 178]}     # behind the middle blocks, under the top row
+  - {id: front_alley, from: [200, 452], to: [925, 452]}    # along the registers
+  - {id: lobby, from: [515, 552], to: [925, 552]}          # between the registers and the doors
+  - {id: main_aisle, from: [925, 75], to: [925, 628]}      # grocery's left edge, up from the grocery doors
+  - {id: gm_entry, from: [515, 452], to: [515, 628]}       # up from the general merchandise doors
+  - {id: left_side, from: [200, 178], to: [200, 540]}      # by the garden center
+  - {id: hw_home, from: [335, 178], to: [335, 452]}        # between hardware and home
+  - {id: home_mid, from: [428, 178], to: [428, 452]}       # through the home block
+  - {id: home_crafts, from: [507, 178], to: [507, 452]}    # between home and crafts
+  - {id: crafts_apparel, from: [588, 178], to: [588, 452]} # between crafts and apparel
+  - {id: apparel_cross, from: [588, 320], to: [925, 320]}  # through apparel, left to right
+  - {id: apparel_mid, from: [750, 178], to: [750, 452]}    # through apparel, front to back
+  - {id: grocery_top, from: [925, 75], to: [1100, 75]}     # along dairy
+  - {id: meat_wall, from: [1095, 75], to: [1095, 505]}     # along deli and meat, down to the bakery
+  - {id: grocery_front, from: [925, 455], to: [1095, 455]} # below the grocery aisles
+  - {id: produce, from: [925, 505], to: [1100, 505]}       # through produce and bakery
+
+aisle_banks:
+  # Top row: aisles closed at the back wall, entered from the back alley.
+  - {zone: SPORTS, label: Sports, axis: vertical, x: 215, spacing: 15, count: 8, span: [168, 85], attach: [back_alley, null], end_labels: [open end, back wall], sections: 4}
+  - {zone: TOYS, label: Toys, axis: vertical, x: 340, spacing: 15, count: 8, span: [168, 85], attach: [back_alley, null], end_labels: [open end, back wall], sections: 4}
+  - {zone: ELECTRONICS, label: Electronics, axis: vertical, x: 470, spacing: 16, count: 10, span: [168, 85], attach: [back_alley, null], end_labels: [open end, back wall], sections: 4}
+  - {zone: CLEARANCE, label: Clearance, axis: vertical, x: 642, spacing: 15, count: 1, span: [168, 85], attach: [back_alley, null], end_labels: [open end, back wall], sections: 4}
+  - {zone: OFFICE, label: Office Supplies, axis: vertical, x: 662, spacing: 16, count: 3, span: [168, 85], attach: [back_alley, null], end_labels: [open end, back wall], sections: 4}
+  - {zone: PAPER, label: Household Paper, axis: vertical, x: 718, spacing: 16, count: 2, span: [168, 85], attach: [back_alley, null], end_labels: [open end, back wall], sections: 4}
+  - {zone: CLEANING, label: Cleaning, axis: vertical, x: 762, spacing: 16, count: 3, span: [168, 85], attach: [back_alley, null], end_labels: [open end, back wall], sections: 4}
+  - {zone: PETS, label: Pets, axis: vertical, x: 825, spacing: 16, count: 5, span: [168, 85], attach: [back_alley, null], end_labels: [open end, back wall], sections: 4}
+
+  # Auto, hardware and paint: aisles running left-right.
+  - {zone: AUTO, label: Auto, axis: horizontal, y: 200, spacing: 17, count: 3, span: [200, 335], attach: [left_side, hw_home], end_labels: [garden side, home side], sections: 4}
+  - {zone: HARDWARE, label: Hardware, axis: horizontal, y: 253, first: 1, spacing: 17, count: 4, span: [200, 335], attach: [left_side, hw_home], end_labels: [garden side, home side], sections: 4}
+  - {zone: PAINT, label: Paint, axis: horizontal, y: 323, spacing: 17, count: 3, span: [200, 335], attach: [left_side, hw_home], end_labels: [garden side, home side], sections: 4}
+  - {zone: HARDWARE, label: Hardware, axis: horizontal, y: 376, first: 5, spacing: 17, count: 4, span: [200, 335], attach: [left_side, hw_home], end_labels: [garden side, home side], sections: 4}
+
+  # Home: two columns of left-right aisles.
+  - {zone: HOME, label: Home, axis: horizontal, y: 198, spacing: 17, count: 4, span: [335, 428], attach: [hw_home, home_mid], end_labels: [hardware side, furniture side], sections: 3}
+  - {zone: LAUNDRY, label: Laundry, axis: horizontal, y: 283, spacing: 17, count: 5, span: [335, 428], attach: [hw_home, home_mid], end_labels: [hardware side, furniture side], sections: 3}
+  - {zone: KITCHEN, label: Kitchen, axis: horizontal, y: 385, spacing: 17, count: 4, span: [335, 428], attach: [hw_home, home_mid], end_labels: [hardware side, furniture side], sections: 3}
+  - {zone: FURNITURE, label: Furniture, axis: horizontal, y: 240, spacing: 17, count: 2, span: [428, 507], attach: [home_mid, home_crafts], end_labels: [furniture-aisle side, crafts side], sections: 3}
+  - {zone: BEDDING, label: Bedding, axis: horizontal, y: 295, spacing: 17, count: 2, span: [428, 507], attach: [home_mid, home_crafts], end_labels: [furniture-aisle side, crafts side], sections: 3}
+  - {zone: BATH, label: Bath & Shower, axis: horizontal, y: 350, spacing: 17, count: 3, span: [428, 507], attach: [home_mid, home_crafts], end_labels: [furniture-aisle side, crafts side], sections: 3}
+
+  # Arts & crafts, party, seasonal.
+  - {zone: CRAFTS, label: Arts & Crafts, axis: horizontal, y: 198, spacing: 17, count: 3, span: [507, 588], attach: [home_crafts, crafts_apparel], end_labels: [home side, apparel side], sections: 3}
+  - {zone: PARTY, label: Party Supplies, axis: horizontal, y: 278, spacing: 17, count: 4, span: [507, 588], attach: [home_crafts, crafts_apparel], end_labels: [home side, apparel side], sections: 3}
+  - {zone: SEASONAL, label: Seasonal, axis: horizontal, y: 365, spacing: 17, count: 5, span: [507, 588], attach: [home_crafts, crafts_apparel], end_labels: [home side, apparel side], sections: 3}
+
+  # Health and beauty, in front of the home block: closed at the front wall.
+  - {zone: BEAUTY, label: Beauty, axis: vertical, x: 248, spacing: 15, count: 6, span: [462, 538], attach: [front_alley, null], end_labels: [open end, front wall], sections: 3}
+  - {zone: PERSONAL, label: Personal Care, axis: vertical, x: 345, spacing: 15, count: 5, span: [462, 538], attach: [front_alley, null], end_labels: [open end, front wall], sections: 3}
+  - {zone: HEALTH, label: Health, axis: vertical, x: 430, spacing: 15, count: 4, span: [462, 538], attach: [front_alley, null], end_labels: [open end, front wall], sections: 3}
+
+  # Grocery: aisles running left-right, from the main aisle to the meat counter.
+  - {zone: FROZEN, label: Frozen, axis: horizontal, y: 98, spacing: 20, count: 3, span: [925, 1095], attach: [main_aisle, meat_wall], end_labels: [main-aisle end, meat-counter end], sections: 6}
+  - {zone: ALCOHOL, label: Alcohol, axis: horizontal, y: 160, spacing: 20, count: 2, span: [925, 1095], attach: [main_aisle, meat_wall], end_labels: [main-aisle end, meat-counter end], sections: 6}
+  - {zone: SNACKS, label: Snacks & Bev, axis: horizontal, y: 202, spacing: 20, count: 4, span: [925, 1095], attach: [main_aisle, meat_wall], end_labels: [main-aisle end, meat-counter end], sections: 6}
+  - {zone: GROCERY, label: Grocery, axis: horizontal, y: 285, spacing: 20, count: 8, span: [925, 1095], attach: [main_aisle, meat_wall], end_labels: [main-aisle end, meat-counter end], sections: 6}
+
+points:
+  - {id: entrance_grocery, kind: entrance, label: Grocery entrance, x: 933, y: 628, walkway: main_aisle}
+  - {id: entrance_gm, kind: entrance, label: General merchandise entrance, x: 513, y: 628, walkway: gm_entry}
+  - {id: self_checkout, kind: checkout, label: Self-checkout, x: 870, y: 488, walkway: front_alley}
+  - {id: lanes, kind: checkout, label: Staffed checkout lanes, x: 680, y: 488, walkway: front_alley}
+
+  # Grocery departments
+  - {id: dairy, kind: department, label: Dairy, aliases: [dairy & eggs, eggs], x: 1010, y: 62, walkway: grocery_top}
+  - {id: deli_wall, kind: department, label: Packaged Deli, aliases: [lunch meat], x: 1100, y: 190, walkway: meat_wall}
+  - {id: meat, kind: department, label: Meat & Seafood, aliases: [meat, seafood], x: 1110, y: 370, walkway: meat_wall}
+  - {id: produce, kind: department, label: Fresh Produce, aliases: [produce, fruit, vegetables], x: 985, y: 485, walkway: produce}
+  - {id: bakery, kind: department, label: Bakery, x: 1078, y: 497, walkway: produce}
+  - {id: deli, kind: department, label: Deli, aliases: [deli counter], x: 962, y: 532, walkway: produce}
+
+  # General merchandise and services
+  - {id: pharmacy, kind: department, label: Pharmacy, x: 495, y: 512, walkway: gm_entry}
+  - {id: garden, kind: department, label: Garden Center, aliases: [garden, patio & garden], x: 140, y: 355, walkway: left_side}
+  - {id: customer_service, kind: department, label: Customer Service, x: 565, y: 557, walkway: lobby}
+
+  # Apparel (racks, not aisles)
+  - {id: boys, kind: department, label: Boys, x: 628, y: 230, walkway: apparel_mid}
+  - {id: girls, kind: department, label: Girls, x: 705, y: 230, walkway: apparel_mid}
+  - {id: baby, kind: department, label: Baby, x: 830, y: 237, walkway: apparel_mid}
+  - {id: shoes, kind: department, label: Shoes, x: 655, y: 300, walkway: apparel_cross}
+  - {id: jewelry, kind: department, label: Jewelry, x: 868, y: 315, walkway: apparel_cross}
+  - {id: womens, kind: department, label: Womens, x: 740, y: 360, walkway: apparel_cross}
+  - {id: mens, kind: department, label: Mens, x: 655, y: 385, walkway: apparel_cross}
+  - {id: intimates, kind: department, label: Intimates, x: 825, y: 380, walkway: apparel_cross}
