@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aislepath"
-version = "0.2.3"
+version = "0.2.4"
 description = "Shortest walking route through a store for a shopping list"
 license = "MIT"
 readme = "README.md"
