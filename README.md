@@ -13,7 +13,7 @@ router plan list.txt --svg route.svg    # one item per line
 uvicorn aislepath.web.app:app           # the web app
 ```
 
-Or `docker run -p 8000:8000 ghcr.io/beaverdamlabs/aislepath:0.2.4`.
+Or `docker build -t aislepath . && docker run -p 8000:8000 aislepath`.
 
 Store maps and product placement live in `src/aislepath/data/`.
 
